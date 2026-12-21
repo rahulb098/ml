@@ -10,7 +10,7 @@ url = "https://archive.ics.uci.edu/ml/machine-learning-databases/auto-mpg/auto-m
 column_names = ['mpg', 'cylinders', 'displacement', 'horsepower', 'weight', 'acceleration', 'model_year', 'origin', 'car_name']
 df = pd.read_csv(url, names=column_names, sep=r'\s+', na_values='?')
 
-df.dropna(inplace=True)
+df = df.dropna()
 
 X = df[['horsepower']].astype(float)
 y = df['mpg']
