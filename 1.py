@@ -1,25 +1,12 @@
 import pandas as pd
 
-data = pd.read_csv(r"training_data.csv")
+df = pd.read_csv("training_data.csv")
+X, y = df.iloc[:, :-1].values, df.iloc[:, -1].values
 
+h = X[y == "Yes"][0].copy()
+for row in X[y == "Yes"][1:]:
+    for j in range(len(h)):
+        if h[j] != row[j]:
+            h[j] = '?'
 
-def find_s_algorithm(data):
-    attributes = data.iloc[:, :-1].values
-    target = data.iloc[:, -1].values
-
-    for i in range(len(target)):
-        if target[i] == "Yes":
-            hypothesis = attributes[i].copy()
-            break
-
-    for i in range(len(target)):
-        if target[i] == "Yes":
-            for j in range(len(hypothesis)):
-                if hypothesis[j] != attributes[i][j]:
-                    hypothesis[j] = '?'
-
-    return hypothesis
-
-
-final_hypothesis = find_s_algorithm(data)
-print("Most Specific Hypothesis:", final_hypothesis)
+print("Most Specific Hypothesis:", h)
