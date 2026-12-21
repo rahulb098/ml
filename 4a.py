@@ -21,7 +21,7 @@ for col in df.columns:
     df[col].hist(bins=20, edgecolor='black')
     plt.title(f'Histogram of {col}')
     plt.subplot(1, 2, 2)
-    plt.boxplot(df[col], vert=False)
+    plt.boxplot(df[col], orientation='horizontal')
     plt.title(f'Boxplot of {col}')
     plt.show()
 
