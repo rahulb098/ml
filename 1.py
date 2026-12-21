@@ -1,12 +1,22 @@
 import pandas as pd
 
-df = pd.read_csv("training_data.csv")
-X, y = df.iloc[:, :-1].values, df.iloc[:, -1].values
+data = pd.read_csv("training_data.csv")
 
-h = X[y == "Yes"][0].copy()
-for row in X[y == "Yes"][1:]:
-    for j in range(len(h)):
-        if h[j] != row[j]:
-            h[j] = '?'
 
-print("Most Specific Hypothesis:", h)
+def find_s(data):
+    X = data.iloc[:, :-1].values
+    y = data.iloc[:, -1].values
+    h = None
+
+    for i in range(len(y)):
+        if y[i] == "Yes":
+            if h is None:
+                h = X[i].copy()
+            else:
+                for j in range(len(h)):
+                    if h[j] != X[i][j]:
+                        h[j] = '?'
+    return h
+
+
+print("Most Specific Hypothesis:", find_s(data))
