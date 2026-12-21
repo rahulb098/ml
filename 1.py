@@ -1,10 +1,4 @@
-import os
-import urllib.request
 import pandas as pd
-
-csv_file = "training_data.csv"
-if not os.path.exists(csv_file):
-    urllib.request.urlretrieve("https://rahulb098.github.io/ml/training_data.csv", csv_file)
 
 data = pd.read_csv(r"training_data.csv")
 
