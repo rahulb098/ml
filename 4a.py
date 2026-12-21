@@ -9,8 +9,21 @@ from sklearn.preprocessing import StandardScaler
 
 url = 'https://raw.githubusercontent.com/selva86/datasets/master/BostonHousing.csv'
 df = pd.read_csv(url)
-df = df.fillna(df.median())
+df = df.fillna({
+    'crim': df['crim'].mean(), 'zn': df['zn'].mean(), 'chas': df['chas'].mode()[0],
+    'indus': df['indus'].mean(), 'age': df['age'].median(), 'lstat': df['lstat'].median()
+})
 df['chas'] = df['chas'].astype(int)
+
+for col in df.columns:
+    plt.figure(figsize=(6, 3))
+    plt.subplot(1, 2, 1)
+    df[col].hist(bins=20, edgecolor='black')
+    plt.title(f'Histogram of {col}')
+    plt.subplot(1, 2, 2)
+    plt.boxplot(df[col], vert=False)
+    plt.title(f'Boxplot of {col}')
+    plt.show()
 
 plt.figure(figsize=(10, 8))
 sns.heatmap(df.corr(), annot=True, cmap="coolwarm", fmt=".2f")
